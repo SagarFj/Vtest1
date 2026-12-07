@@ -1,0 +1,7 @@
+Preview 0.1.0 — Linux Python checks
+PASS: app.py and core.py syntax compilation
+PASS: time conversion and currency rounding
+PASS: payroll preview/approval, duplicate prevention, loan balance protection
+PASS: SQLite backup integrity check
+PASS: approved attendance overwrite protection
+NOT RUN: Windows graphical interface, installer, GitHub Actions, statutory validation, full end-to-end scenarios.
