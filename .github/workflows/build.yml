@@ -1,0 +1,25 @@
+name: Build Windows preview
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests
+      - run: python -m PyInstaller --noconfirm --clean --onefile --windowed --name TechbizHR --icon assets/app.ico --add-data 'assets;assets' app.py
+      - run: choco install innosetup -y --no-progress
+      - shell: pwsh
+        run: '& "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" installer.iss'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TechbizHR-Windows
+          path: |
+            dist/TechbizHR.exe
+            installer/TechbizHR_Setup.exe
